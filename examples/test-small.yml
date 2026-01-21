@@ -1,0 +1,12 @@
+appName: "Test Small GeoJSON Task"
+sequenceFileDir: "file:///E:/dissertation/Vector-Tile-Spark-Process-master/output-test"
+
+layers:
+  - layerName: "small_test"
+    minZoom: "8"
+    maxZoom: "8"          # ← 仅生成 zoom=8，控制规模
+    dataProvider: "org.ieee.codemeow.geometric.spark.data.GeoJSONDataProvider"
+    kwargs:
+      path: "file:///E:/dissertation/Vector-Tile-Spark-Process-master/examples/test-small.geojson"
+      # 注意：GeoJSON 通常无 SRID，需显式指定（若代码要求）
+      srid: 4326          # ← 关键！WGS84，与 OSM 一致
